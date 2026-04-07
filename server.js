@@ -171,7 +171,12 @@ app.use((req, res, next) => {
   req.io = io;
   next();
 });
-
+app.get("/", (req, res) => {
+  res.json({
+    status: "success",
+    message: "SwiftMove API is running 🚀"
+  });
+});
 // ✅ API Routes (FIXED LIMITER PLACEMENT)
 app.use('/api/auth', authRoutes); // ❌ no limiter
 app.use('/api/users', userRoutes);
